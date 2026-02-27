@@ -1,165 +1,585 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Retirement Made Clear | Jack Hooban</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retirement Made Clear | Jack Hooban</title>
+  <meta name="description" content="A simple, consumer-friendly guide to Medicare, retirement income, life insurance, and long-term care - in plain English."/>
+  <style>
+    :root {
+      --bg:#f7f8fc;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:rgba(15,23,42,.12);
+      --accent:#0ea5e9;
+      --accent2:#22c55e;
+      --shadow:0 10px 30px rgba(2,6,23,.10);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body {
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background: rgba(247,248,252,.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner{
+      max-width:var(--max); margin:0 auto; padding:10px 16px;
+      display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand b{display:block; font-size:14px; letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    .btn{
+      border:1px solid var(--border);
+      background: var(--card);
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+      cursor:pointer;
+      box-shadow:none;
+      color:var(--text);
+    }
+    .btn:hover{border-color: rgba(14,165,233,.45)}
+    .btn.primary{
+      background: var(--accent);
+      border-color: rgba(14,165,233,.65);
+      color:#062233;
+    }
+    .btn.good{
+      background: rgba(34,197,94,.15);
+      border-color: rgba(34,197,94,.35);
+      color:#064e3b;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:18px 16px 80px}
+    .grid{display:grid; grid-template-columns: 1.25fr .75fr; gap:16px; margin-top:12px}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    h1{font-size:30px; margin:0 0 8px}
+    .lead{margin:0 0 12px; color:var(--muted)}
+    .note{
+      border-left: 4px solid var(--accent);
+      padding: 12px 12px;
+      background: rgba(14,165,233,.07);
+      border-radius: 14px;
+    }
+    .note b{display:block; margin-bottom:6px}
+    .kicker{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .pill{font-size:12px; color:var(--muted); border:1px solid var(--border); padding:6px 10px; border-radius:999px; background: rgba(15,23,42,.02)}
+    .searchrow{display:flex; gap:10px; align-items:center; margin:16px 0 10px}
+    .searchrow input{
+      width:100%;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:14px;
+      outline:none;
+    }
+    .searchrow input:focus{border-color: rgba(14,165,233,.55)}
+    details{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      padding:12px 14px;
+      margin: 10px 0;
+      overflow:hidden;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      list-style:none;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    summary::-webkit-details-marker{display:none}
+    .sumhint{font-size:12px; color:var(--muted); font-weight:700}
+    .content{margin-top:10px}
+    .content p{margin:10px 0}
+    .content ul{margin:8px 0 8px 18px}
+    .content li{margin:6px 0}
+    .callbox{
+      border:1px dashed rgba(14,165,233,.55);
+      background: rgba(14,165,233,.05);
+      padding: 12px 12px;
+      border-radius: 14px;
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    @media (max-width: 680px){ .twoCol{grid-template-columns:1fr} }
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--border);
+      table-layout: fixed;
+    }
+    .table th,.table td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--border);
+      vertical-align:top;
+      text-align:left;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    .table th{background: rgba(15,23,42,.03)}
+    .hr{height:1px; background:var(--border); margin:12px 0}
+    .footer{text-align:center; color:var(--muted); font-size:12px; margin-top:18px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
 
-<style>
-:root {
-  --bg:#f7f8fc;
-  --card:#ffffff;
-  --text:#0f172a;
-  --muted:#475569;
-  --border:#e2e8f0;
-  --accent:#0ea5e9;
-}
+    @media print {
+      .topbar, .searchrow, .noprint { display:none !important; }
+      body{ background:#fff; }
+      .card{ box-shadow:none; }
+      details{ page-break-inside: avoid; }
+    }
 
-body{
-  margin:0;
-  font-family: Arial, Helvetica, sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
-.wrap{
-  max-width:900px;
-  margin:0 auto;
-  padding:20px;
-}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  margin-bottom:18px;
-}
-
-h1,h2,h3{
-  margin:0 0 8px 0;
-}
-
-input{
-  padding:10px;
-  width:100%;
-  margin-bottom:12px;
-}
-
-button{
-  padding:10px 14px;
-  margin-right:6px;
-  border:none;
-  border-radius:6px;
-  cursor:pointer;
-}
-
-.btn-primary{background:var(--accent); color:white;}
-.btn-outline{background:white; border:1px solid var(--border);}
-
-.table{
-  width:100%;
-  border-collapse:collapse;
-  table-layout:fixed;
-}
-
-.table th, .table td{
-  border:1px solid var(--border);
-  padding:10px;
-  vertical-align:top;
-  word-wrap:break-word;
-}
-
-/* Desktop vs Mobile */
-.desktop-only{display:block;}
-.mobile-only{display:none;}
-
-@media(max-width:720px){
-  .desktop-only{display:none;}
-  .mobile-only{display:block;}
-}
-</style>
+    /* Responsive show/hide for Medicare comparison */
+    .desktop-only { display: block; }
+    .mobile-only { display: none; }
+    @media (max-width: 720px){
+      .desktop-only { display: none; }
+      .mobile-only { display: block; }
+    }
+  </style>
 </head>
-
 <body>
-<div class="wrap">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <b>Jack Hooban • Retirement Made Clear</b>
+        <span>Medicare • Retirement Income • Life Insurance • Long-Term Care (plain English)</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+        <button class="btn" id="printBtn">🖨️ Print</button>
+        <a class="btn good" id="downloadPdf" href="playbook.pdf" download>⬇️ Download Printable PDF</a>
+        <button class="btn primary" id="dmBtn">DM me “REVIEW”</button>
+      </div>
+    </div>
+  </div>
 
-<h1>Retirement Made Clear</h1>
-<p>A plain-English guide for Medicare, income, life & protection.</p>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h1>The 65+ Clarity Guide</h1>
+        <p class="lead">If Medicare, retirement income, or insurance feels confusing, you’re not alone. This guide is designed to make things simple - without pressure.</p>
 
-<input type="text" id="searchInput" placeholder="Search topics..." />
+        <div class="note">
+          <b>A quick note from Jack</b>
+          If you’re turning 65, already on Medicare, or helping a parent, I made this to reduce the noise.
+          No scare tactics. No “gotcha” sales. Just clarity.
+        </div>
 
-<div class="card">
+        <div class="kicker">
+          <span class="pill">Best viewed on your phone</span>
+          <span class="pill">Use search to find topics fast</span>
+          <span class="pill">Share with family</span>
+        </div>
 
-<h2>Medicare Made Simple</h2>
+        <div class="hr"></div>
 
-<div class="desktop-only">
-<table class="table">
-<thead>
-<tr>
-<th>Topic</th>
-<th>Advantage (MA)</th>
-<th>Supplement + Part D</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Premium</td>
-<td>Often lower upfront</td>
-<td>Often higher upfront</td>
-</tr>
-<tr>
-<td>Out-of-pocket</td>
-<td>Annual maximum (varies)</td>
-<td>Often more predictable</td>
-</tr>
-<tr>
-<td>Networks</td>
-<td>May have HMO/PPO rules</td>
-<td>Typically broader access</td>
-</tr>
-</tbody>
-</table>
-</div>
+        <div class="callbox">
+          <b>Want personal help?</b>
+          Instead of sending you to a calendar page, I keep it simple:
+          <ul>
+            <li><b>DM me</b> the word <b>REVIEW</b></li>
+            <li>I’ll send you the private booking link for a short “Clarity Call”</li>
+            <li>No obligation. No pressure.</li>
+          </ul>
+          <div class="small noprint" style="color:var(--muted); font-size:12px; margin-top:6px;">
+            Already have the link? Open <a href="clarity-call.html">Clarity Call booking</a>.
+          </div>
+          <div class="small noprint" style="color:var(--muted); font-size:12px;">
+            Tip: On Facebook, comment <b>REVIEW</b> and I’ll message you.
+          </div>
+        </div>
+      </div>
 
-<div class="mobile-only">
-<h3>Medicare Advantage</h3>
-<ul>
-<li>Lower upfront premium</li>
-<li>Annual max out-of-pocket</li>
-<li>May have network rules</li>
-</ul>
+      <div class="card">
+        <b style="font-size:14px;">Quick “What to do next”</b>
+        <div class="hr"></div>
+        <ol style="margin:0; padding-left:18px;">
+          <li style="margin:8px 0;"><b>Search</b> for the topic you’re worried about (example: “IRMAA”, “penalty”, “Advantage”, “surrender”).</li>
+          <li style="margin:8px 0;"><b>Read</b> the “Questions to ask” section before signing anything.</li>
+          <li style="margin:8px 0;"><b>DM “REVIEW”</b> if you want someone to walk through your situation calmly.</li>
+        </ol>
+        <div class="hr"></div>
+        <b style="font-size:13px;">Send this to your parents</b>
+        <p class="lead" style="margin:6px 0 0;">If you’re helping a parent, copy/paste this message:</p>
+        <p class="mono" style="font-size:12px; color:var(--muted); margin:8px 0 0;">
+          “Hey - I found a simple Medicare/retirement guide. It’s not salesy.
+          If you want, we can read it together before you pick anything.”
+        </p>
+      </div>
+    </div>
 
-<h3>Supplement + Part D</h3>
-<ul>
-<li>Higher upfront premium</li>
-<li>More predictable costs</li>
-<li>Broader provider access</li>
-</ul>
-</div>
+    <div class="searchrow noprint">
+      <input id="searchInput" type="text" placeholder="Search this guide (example: Medicare penalty, IRMAA, Advantage vs Supplement, annuity, final expense, long term care)..." />
+      <button class="btn" id="clearBtn">Clear</button>
+    </div>
 
-</div>
+    <div id="sections">
+      <details open data-tags="mistakes deadlines penalty turning 65 medicare long term care free">
+        <summary>
+          The 5 biggest retirement mistakes I see
+          <span class="sumhint">Quick awareness</span>
+        </summary>
+        <div class="content">
+          <ol style="margin:0; padding-left:18px;">
+            <li><b>Waiting until the last minute for Medicare.</b> Deadlines matter.</li>
+            <li><b>Assuming Medicare covers long-term care.</b> It doesn’t for extended custodial care.</li>
+            <li><b>Thinking “free” means free.</b> Plans can still have out-of-pocket costs.</li>
+            <li><b>Not planning for income stability.</b> Growth is great — until markets drop.</li>
+            <li><b>Avoiding the conversation.</b> Confusion is expensive — clarity is protection.</li>
+          </ol>
+        </div>
+      </details>
 
-<div class="card">
-<h2>Need Personal Help?</h2>
-<p>DM me “REVIEW” and I’ll send the clarity call link.</p>
-<a href="clarity-call.html" class="btn-primary" style="padding:10px 14px; text-decoration:none;">Clarity Call Info</a>
-<a href="playbook.pdf" download class="btn-outline" style="text-decoration:none;">Download Printable PDF</a>
-<button onclick="window.print()" class="btn-outline">Print</button>
-</div>
+      <details data-tags="medicare parts A B D advantage supplement enrollment window penalty irmaa out of pocket max moop">
+        <summary>
+          Medicare made simple (A, B, D + your two main paths)
+          <span class="sumhint">Plain English</span>
+        </summary>
+        <div class="content">
+          <div class="twoCol">
+            <div class="callbox">
+              <b>Medicare Parts (quick)</b>
+              <ul>
+                <li><b>Part A:</b> hospital coverage</li>
+                <li><b>Part B:</b> doctors + outpatient</li>
+                <li><b>Part D:</b> prescription drugs</li>
+              </ul>
+              <p class="small" style="margin:0; color:var(--muted); font-size:12px;">
+                Note: Many people pay a monthly premium for Part B, and often for Part D.
+              </p>
+            </div>
+            <div class="callbox">
+              <b>Two common coverage paths</b>
+              <ul>
+                <li><b>Medicare Advantage:</b> plan with an annual out-of-pocket maximum</li>
+                <li><b>Medicare Supplement + Part D:</b> separate pieces, often fewer surprises if structured correctly</li>
+              </ul>
+            </div>
+          </div>
 
-</div>
+          <div class="hr"></div>
+
+          <!-- Desktop/tablet view -->
+          <div class="desktop-only" style="overflow-x:auto;">
+            <table class="table" style="min-width:650px;">
+              <thead>
+                <tr>
+                  <th style="width:20%;">Topic</th>
+                  <th style="width:40%;">Advantage (MA)</th>
+                  <th style="width:40%;">Supplement + Part D</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Premium</b></td>
+                  <td>Often lower upfront monthly premium</td>
+                  <td>Often higher upfront premium</td>
+                </tr>
+                <tr>
+                  <td><b>Out-of-pocket exposure</b></td>
+                  <td>Has an annual maximum out-of-pocket (varies by plan)</td>
+                  <td>Often more predictable if structured correctly</td>
+                </tr>
+                <tr>
+                  <td><b>Networks</b></td>
+                  <td>May have network restrictions (HMO/PPO rules)</td>
+                  <td>Typically broader access depending on the plan</td>
+                </tr>
+                <tr>
+                  <td><b>Best for</b></td>
+                  <td>Those comfortable managing plan rules and variable costs</td>
+                  <td>Those who value predictability and fewer surprise expenses</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile view: stacked cards -->
+          <div class="mobile-only">
+            <div class="twoCol">
+              <div class="callbox">
+                <b>Medicare Advantage (MA)</b>
+                <ul>
+                  <li><b>Premium:</b> often lower upfront</li>
+                  <li><b>Out-of-pocket:</b> annual max (varies)</li>
+                  <li><b>Networks:</b> may have HMO/PPO rules</li>
+                  <li><b>Best for:</b> OK managing plan rules/costs</li>
+                </ul>
+              </div>
+              <div class="callbox">
+                <b>Supplement + Part D</b>
+                <ul>
+                  <li><b>Premium:</b> often higher upfront</li>
+                  <li><b>Out-of-pocket:</b> often more predictable</li>
+                  <li><b>Access:</b> typically broader depending on plan</li>
+                  <li><b>Best for:</b> wants predictability, fewer surprises</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <p><b>Enrollment windows & penalties (simple version):</b> When you turn 65, you generally have a 7-month window to enroll.
+          Missing it <i>without credible coverage</i> can create ongoing penalties.</p>
+
+          <p><b>IRMAA:</b> If income is higher, Part B/Part D costs can increase. If you’re unsure, search “IRMAA” above and DM “REVIEW.”</p>
+        </div>
+      </details>
+
+      <details data-tags="annuities retirement income paycheck fixed indexed surrender period rider liquidity">
+        <summary>
+          Retirement income (annuities) without the sales pitch
+          <span class="sumhint">When it helps & when it doesn’t</span>
+        </summary>
+        <div class="content">
+          <p><b>Plain English:</b> A well-structured annuity can help turn a portion of savings into a predictable paycheck.</p>
+
+          <div class="twoCol">
+            <div class="callbox">
+              <b>When an annuity can make sense</b>
+              <ul>
+                <li>You want more predictable income</li>
+                <li>You don’t want full market exposure</li>
+                <li>You value stability over aggressive growth</li>
+              </ul>
+            </div>
+            <div class="callbox">
+              <b>When it might NOT be a fit</b>
+              <ul>
+                <li>You need liquidity</li>
+                <li>You want aggressive market growth</li>
+                <li>You don’t understand how it works</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <p><b>Two questions to ask before signing anything:</b></p>
+          <ul>
+            <li><b>How long is the surrender period?</b> (How long you’re “locked in”)</li>
+            <li><b>How does it credit interest or pay income?</b> (Explain it simply — no jargon)</li>
+          </ul>
+
+          <p class="small" style="color:var(--muted); font-size:12px;">
+            If you want, DM “REVIEW” and I’ll send a booking link for a short call to make sure you understand what you’re being offered.
+          </p>
+        </div>
+      </details>
+
+      <details data-tags="life insurance over 60 final expense term whole policy review cancel legacy estate">
+        <summary>
+          Life insurance after 60 (what’s normal and what’s not)
+          <span class="sumhint">Protection vs legacy</span>
+        </summary>
+        <div class="content">
+          <p>After 60, life insurance often shifts from “income replacement” to:</p>
+          <ul>
+            <li><b>Final expenses</b> (so family isn’t scrambling)</li>
+            <li><b>Spouse protection</b> (if one income or pension ends)</li>
+            <li><b>Legacy planning</b> (leaving something behind)</li>
+          </ul>
+
+          <div class="callbox">
+            <b>Quick reality check</b>
+            If your policy is expensive and you’re not sure why you have it, that’s a sign it’s time for a review.
+          </div>
+
+          <p><b>Helpful question:</b> “Who is this policy protecting — and what problem does it solve?”</p>
+        </div>
+      </details>
+
+      <details data-tags="long term care ltc medicare does not cover assisted living nursing home caregiving family">
+        <summary>
+          Long-term care (what Medicare doesn’t cover)
+          <span class="sumhint">Plan early, not in a crisis</span>
+        </summary>
+        <div class="content">
+          <p>Medicare can help with short-term rehab after a hospital event, but it typically does <b>not</b> cover extended custodial care
+          (help with bathing, dressing, eating).</p>
+
+          <div class="twoCol">
+            <div class="callbox">
+              <b>Why planning early matters</b>
+              <ul>
+                <li>More options</li>
+                <li>Better pricing (if applicable)</li>
+                <li>Less pressure on family</li>
+              </ul>
+            </div>
+            <div class="callbox">
+              <b>Planning late often means</b>
+              <ul>
+                <li>Fewer options</li>
+                <li>More stress</li>
+                <li>Harder decisions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details data-tags="questions ask advisor compensated fees surrender period carrier rating change mind">
+        <summary>
+          Questions to ask before you buy anything
+          <span class="sumhint">Protection-first</span>
+        </summary>
+        <div class="content">
+          <p>These questions protect you — no matter who you work with:</p>
+          <ul>
+            <li>How are you compensated?</li>
+            <li>What are the risks and tradeoffs?</li>
+            <li>What fees or timelines should I know (like surrender periods)?</li>
+            <li>What happens if I change my mind?</li>
+            <li>Why is this the best fit for <i>my</i> situation (not a generic pitch)?</li>
+          </ul>
+
+          <div class="callbox">
+            <b>If you’re not getting clear answers… pause.</b>
+            A good professional can explain it simply.
+          </div>
+        </div>
+      </details>
+
+      <details data-tags="checklist turning 65 steps what to do next">
+        <summary>
+          Turning 65 checklist (save this)
+          <span class="sumhint">Simple steps</span>
+        </summary>
+        <div class="content">
+          <ul>
+            <li>Know your Medicare enrollment window</li>
+            <li>List your doctors + prescriptions</li>
+            <li>Decide whether you value <b>predictability</b> or <b>lower upfront cost</b></li>
+            <li>Understand your worst-case annual out-of-pocket exposure</li>
+            <li>Don’t choose based on mailers — choose based on your needs</li>
+          </ul>
+          <p class="small" style="color:var(--muted); font-size:12px;">
+            Want help? DM “REVIEW” and I’ll send the clarity call link.
+          </p>
+        </div>
+      </details>
+
+      <details data-tags="faq questions medicare annuity life ltc clarity call">
+        <summary>
+          Quick FAQs
+          <span class="sumhint">Fast answers</span>
+        </summary>
+        <div class="content">
+          <p><b>Is this a sales pitch?</b> No. This guide is educational. If you ask for help, I’ll explain options and let you decide.</p>
+          <p><b>Do I have to book a call?</b> No. You can just use the guide. If you want help, DM “REVIEW.”</p>
+          <p><b>Can I change my Medicare plan later?</b> Often yes, but timing and rules matter. Ask before changing.</p>
+          <p><b>Are annuities always bad?</b> No. They can help some people. The key is fit, timeline, and understanding the tradeoffs.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="footer">
+      Educational content only — coverage and availability vary by state and carrier. <span id="year"></span>
+    </div>
+  </div>
 
 <script>
-const input=document.getElementById("searchInput");
-input.addEventListener("input",function(){
-  const filter=input.value.toLowerCase();
-  document.querySelectorAll(".card").forEach(card=>{
-    const text=card.innerText.toLowerCase();
-    card.style.display=text.includes(filter)?"":"none";
-  });
-});
-</script>
+(function () {
+  const sections = Array.from(document.querySelectorAll('#sections details'));
+  const input = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearBtn');
+  const printBtn = document.getElementById('printBtn');
+  const dmBtn = document.getElementById('dmBtn');
+  const dlBtn = document.getElementById('downloadPdf');
 
+  function norm(s) {
+    return (s || '').toLowerCase().trim();
+  }
+
+  function applySearch() {
+    if (!input) return;
+    const q = norm(input.value);
+    if (!q) {
+      sections.forEach(d => { d.style.display = ''; });
+      return;
+    }
+    sections.forEach(d => {
+      const tags = norm(d.getAttribute('data-tags'));
+      const text = norm(d.innerText);
+      const match = tags.includes(q) || text.includes(q);
+      d.style.display = match ? '' : 'none';
+      if (match) d.open = true;
+    });
+  }
+
+  if (input) {
+    input.addEventListener('input', applySearch);
+    input.addEventListener('keyup', applySearch);
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (input) input.value = '';
+      sections.forEach(d => { d.style.display = ''; });
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.print();
+    });
+  }
+
+  // Download fallback: if "download" attribute is blocked, at least open PDF in a new tab
+  if (dlBtn) {
+    dlBtn.addEventListener('click', () => {
+      // default anchor behavior handles it
+    });
+  }
+
+  if (dmBtn) {
+    dmBtn.addEventListener('click', async () => {
+      const msg = 'DM me “REVIEW” and I’ll send the private Clarity Call booking link.';
+      try {
+        await navigator.clipboard.writeText(msg);
+        dmBtn.textContent = 'Copied DM text ✅';
+        setTimeout(() => dmBtn.textContent = 'DM me “REVIEW”', 1400);
+      } catch (e) {
+        alert(msg);
+      }
+    });
+  }
+
+  const yr = document.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
