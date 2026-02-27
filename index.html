@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Retirement Made Clear | Jack Hooban</title>
+
+<style>
+:root {
+  --bg:#f7f8fc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+  --border:#e2e8f0;
+  --accent:#0ea5e9;
+}
+
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.wrap{
+  max-width:900px;
+  margin:0 auto;
+  padding:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+
+h1,h2,h3{
+  margin:0 0 8px 0;
+}
+
+input{
+  padding:10px;
+  width:100%;
+  margin-bottom:12px;
+}
+
+button{
+  padding:10px 14px;
+  margin-right:6px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.btn-primary{background:var(--accent); color:white;}
+.btn-outline{background:white; border:1px solid var(--border);}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+.table th, .table td{
+  border:1px solid var(--border);
+  padding:10px;
+  vertical-align:top;
+  word-wrap:break-word;
+}
+
+/* Desktop vs Mobile */
+.desktop-only{display:block;}
+.mobile-only{display:none;}
+
+@media(max-width:720px){
+  .desktop-only{display:none;}
+  .mobile-only{display:block;}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<h1>Retirement Made Clear</h1>
+<p>A plain-English guide for Medicare, income, life & protection.</p>
+
+<input type="text" id="searchInput" placeholder="Search topics..." />
+
+<div class="card">
+
+<h2>Medicare Made Simple</h2>
+
+<div class="desktop-only">
+<table class="table">
+<thead>
+<tr>
+<th>Topic</th>
+<th>Advantage (MA)</th>
+<th>Supplement + Part D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Premium</td>
+<td>Often lower upfront</td>
+<td>Often higher upfront</td>
+</tr>
+<tr>
+<td>Out-of-pocket</td>
+<td>Annual maximum (varies)</td>
+<td>Often more predictable</td>
+</tr>
+<tr>
+<td>Networks</td>
+<td>May have HMO/PPO rules</td>
+<td>Typically broader access</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="mobile-only">
+<h3>Medicare Advantage</h3>
+<ul>
+<li>Lower upfront premium</li>
+<li>Annual max out-of-pocket</li>
+<li>May have network rules</li>
+</ul>
+
+<h3>Supplement + Part D</h3>
+<ul>
+<li>Higher upfront premium</li>
+<li>More predictable costs</li>
+<li>Broader provider access</li>
+</ul>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Need Personal Help?</h2>
+<p>DM me “REVIEW” and I’ll send the clarity call link.</p>
+<a href="clarity-call.html" class="btn-primary" style="padding:10px 14px; text-decoration:none;">Clarity Call Info</a>
+<a href="playbook.pdf" download class="btn-outline" style="text-decoration:none;">Download Printable PDF</a>
+<button onclick="window.print()" class="btn-outline">Print</button>
+</div>
+
+</div>
+
+<script>
+const input=document.getElementById("searchInput");
+input.addEventListener("input",function(){
+  const filter=input.value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card=>{
+    const text=card.innerText.toLowerCase();
+    card.style.display=text.includes(filter)?"":"none";
+  });
+});
+</script>
+
+</body>
+</html>
